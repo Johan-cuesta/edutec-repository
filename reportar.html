@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SAFP · Seguimiento estudiantil · Técnicos laborales</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+
+:root{--p:#2080A8;--pd:#14566F;--pl:#60A8C0;--pp:#A8C8D8;--bg:#EEF4F6;--sf:#fff;--tx:#2B3A42;--mu:#5D7079;--bd:#D5E1E6;--ok:#1B7F4B;--wa:#B26A00;--er:#B3261E;--sh:0 6px 22px rgba(20,86,111,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1A20;--sf:#15262E;--tx:#E4EEF2;--mu:#9DB4BE;--bd:#27414C;--p:#4AA3CB;--pd:#0F3E52;--pl:#7DBDD3;--pp:#2C5668;--ok:#4CC38A;--wa:#F0A63A;--er:#FF8A80;--sh:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+.hidden{display:none!important}.muted{color:var(--mu)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 0 12px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);font-weight:400}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 40%,transparent);outline-offset:1px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:42px}.btn:hover{background:var(--pd)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.g{background:transparent;color:var(--p);border:1px solid var(--p)}.btn.g:hover{background:color-mix(in srgb,var(--p) 10%,transparent)}.btn.s{padding:5px 11px;min-height:32px;font-size:13px}.btn.d{background:var(--er)}
+.link{background:none;border:0;color:var(--p);cursor:pointer;padding:0;font-weight:600}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin:0 0 12px;background:color-mix(in srgb,var(--p) 12%,transparent)}.msg.err{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--sh);min-width:0}.card h3{margin:0 0 12px;font-size:15px}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin:0 0 12px;background:color-mix(in srgb,var(--p) 12%,transparent)}.msg.err{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}
+form.f{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}form.f .w{grid-column:1/-1}
+
+.top{background:linear-gradient(155deg,var(--pd),var(--p) 65%,var(--pl));color:#fff;padding:34px 18px 64px}
+.top .in{max-width:760px;margin:auto}.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:22px}
+.top h1{font-size:30px;line-height:1.15;margin:0 0 10px}.top p{margin:0 0 8px;opacity:.95;max-width:62ch}
+.wrap2{max-width:760px;margin:-40px auto 40px;padding:0 14px}
+.pol{max-height:180px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:13px;color:var(--mu);margin:0 0 12px;background:color-mix(in srgb,var(--p) 4%,transparent)}
+.opt{display:flex;gap:18px;margin:0 0 14px}.opt label{display:flex;gap:6px;align-items:center;margin:0;color:var(--tx);font-weight:600}.opt input{display:inline;width:auto;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok-big{font-size:34px;font-weight:800;letter-spacing:.06em;color:var(--p);margin:6px 0}
+.req:after{content:" *";color:var(--er)}
+.nav{display:flex;gap:6px;margin:0 0 12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:4px;box-shadow:var(--sh)}
+.nav button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:600;cursor:pointer;color:var(--mu)}
+.nav button[aria-selected=true]{background:var(--p);color:#fff}
+.st{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--wa) 16%,transparent);color:var(--wa)}
+.st.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.st.er{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}.st.pr{background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--p)}
+dl.res{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:14px 0}dl.res dt{color:var(--mu);font-size:13px;font-weight:600}dl.res dd{margin:0}
+.resp{border-left:4px solid var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+</style>
+<link rel="stylesheet" href="safp.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><img src="logo.svg" alt="" width="44" height="44">SAFP</div>
+  <h1>Seguimiento estudiantil · Programas técnicos laborales</h1>
+  <p><b>¡Estamos aquí para acompañarte!</b></p>
+  <p>Tu proceso de formación es importante para nosotros. Si tienes alguna situación que esté afectando tu asistencia, desempeño o experiencia en el programa, cuéntanos.</p>
+  <p>Este espacio te permite reportar inasistencias, dificultades académicas, situaciones personales, novedades o solicitar orientación y acompañamiento. Tu voz cuenta: comunicarlo a tiempo nos permite acompañarte mejor.</p>
+</div></header>
+<main class="wrap2"><div class="nav" role="tablist"><button id="tab-rep" role="tab" aria-selected="true" type="button">Reportar una novedad</button><button id="tab-con" role="tab" aria-selected="false" type="button">Consultar mi solicitud</button></div><div id="repc" class="card" aria-live="polite"><p class="muted">Cargando…</p></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="reportar.js"></script>
+</body>
+</html>

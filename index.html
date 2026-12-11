@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SAFP · Seguimiento académico, financiero y de práctica</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--p:#2080A8;--pd:#14566F;--pl:#60A8C0;--pp:#A8C8D8;--bg:#EEF4F6;--sf:#fff;--tx:#2B3A42;--mu:#5D7079;--bd:#D5E1E6;--ok:#1B7F4B;--wa:#B26A00;--er:#B3261E;--sh:0 6px 22px rgba(20,86,111,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1A20;--sf:#15262E;--tx:#E4EEF2;--mu:#9DB4BE;--bd:#27414C;--p:#4AA3CB;--pd:#0F3E52;--pl:#7DBDD3;--pp:#2C5668;--ok:#4CC38A;--wa:#F0A63A;--er:#FF8A80;--sh:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+.hidden{display:none!important}.muted{color:var(--mu)}
+/* login */
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:linear-gradient(155deg,var(--pd),var(--p) 65%,var(--pl));color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.hero h2{font-size:34px;line-height:1.15;margin:0 0 14px;max-width:16ch}.hero p{max-width:42ch;opacity:.92;margin:0}
+.hero ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}.hero li{display:flex;gap:10px;align-items:center}.hero li:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-.3px}.brand svg{flex:none}
+.lbox{display:flex;align-items:center;justify-content:center;padding:32px}
+.lcard{width:100%;max-width:400px}
+.lcard h1{font-size:24px;margin:0 0 4px}.tabs{display:flex;gap:4px;background:var(--bd);padding:4px;border-radius:12px;margin:18px 0}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;cursor:pointer;color:var(--mu);font-weight:600}.tabs button.on{background:var(--sf);color:var(--p);box-shadow:var(--sh)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 0 12px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);font-weight:400}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 40%,transparent);outline-offset:1px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:42px}.btn:hover{background:var(--pd)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.g{background:transparent;color:var(--p);border:1px solid var(--p)}.btn.g:hover{background:color-mix(in srgb,var(--p) 10%,transparent)}.btn.s{padding:5px 11px;min-height:32px;font-size:13px}.btn.d{background:var(--er)}
+.link{background:none;border:0;color:var(--p);cursor:pointer;padding:0;font-weight:600}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin:0 0 12px;background:color-mix(in srgb,var(--p) 12%,transparent)}.msg.err{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}
+/* app */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--pd),var(--p));color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+aside .brand{font-size:20px;margin:0 8px 16px}
+aside nav{display:grid;gap:2px}aside nav button{text-align:left;background:none;border:0;color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;opacity:.9}
+aside nav button:hover{background:rgba(255,255,255,.14)}aside nav button.on{background:#fff;color:var(--pd);font-weight:700;opacity:1}
+.who{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.25);font-size:13px}.who b{display:block;font-size:14px;overflow-wrap:anywhere}
+.who .btn{margin-top:10px;width:100%;background:rgba(255,255,255,.16)}
+main{padding:24px;min-width:0}main h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mu);margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--sh);min-width:0}.card h3{margin:0 0 12px;font-size:15px}
+.kpi{border:0;color:#fff;background:linear-gradient(135deg,var(--pd),var(--p))}.kpi.b{background:linear-gradient(135deg,var(--p),var(--pl))}.kpi.c{background:linear-gradient(135deg,#0F6B5C,#2BA08A)}.kpi.e{background:linear-gradient(135deg,#8A5A00,#D08A12)}
+.kpi b{font-size:30px;display:block;line-height:1.1}.kpi span{font-size:13px;opacity:.95}
+.bars{display:flex;gap:10px;align-items:flex-end;height:160px}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--mu);text-align:center;gap:4px}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,var(--pl),var(--p));border-radius:8px 8px 0 0;min-height:3px}.bar b{color:var(--tx)}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ring{width:130px;height:130px;border-radius:50%;position:relative;flex:none}.ring:after{content:"";position:absolute;inset:27px;background:var(--sf);border-radius:50%}
+.leg div{font-size:13px;margin:3px 0}.leg span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.pg{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--pl),var(--p));border-radius:99px}
+.rw{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:10px 0 4px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}td{padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--p)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.tag.wa{background:color-mix(in srgb,var(--wa) 18%,transparent);color:var(--wa)}.tag.er{background:color-mix(in srgb,var(--er) 16%,transparent);color:var(--er)}
+form.f{display:grid;gap:0 12px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}form.f>div[style*="align-self"]{margin-bottom:12px}form.f .w{grid-column:1/-1}
+.empty{color:var(--mu);padding:18px;text-align:center}
+aside nav .navh{font-size:11px;text-transform:uppercase;letter-spacing:.09em;opacity:.7;padding:14px 12px 4px}
+.gate{position:fixed;inset:0;background:rgba(10,30,40,.7);display:grid;place-items:center;padding:16px;z-index:20}.gate .card{max-width:580px;max-height:92vh;overflow:auto}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px;flex-wrap:wrap}
+.nw{white-space:nowrap}.filt .tools{margin:0 0 0 auto}input:not([type=checkbox]):not([type=radio]):not([type=file]),select{height:42px}
+.filt{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.filt label{margin:0;min-width:140px}.filt select{width:auto;min-width:150px;max-width:100%}
+.mods{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.mods .card{display:flex;flex-direction:column;gap:6px}.mods h3{margin:0}.mods p{margin:0;color:var(--mu);font-size:13.5px;flex:1}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--tx);font-size:14px}.ck input{width:auto;margin:4px 0 0}
+#printarea{display:none}
+
+@media print{body>*{display:none!important}body>#printarea{display:block!important;padding:16px;color:#000;background:#fff}#printarea table{font-size:11px}}
+#toast{position:fixed;right:16px;bottom:16px;max-width:340px;z-index:9;display:grid;gap:8px}#toast div{background:var(--pd);color:#fff;padding:11px 14px;border-radius:10px;box-shadow:var(--sh)}#toast .err{background:var(--er);color:#fff}
+@media(max-width:820px){.login{grid-template-columns:1fr}.hero{padding:28px}.hero h2{font-size:26px}.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}aside nav{display:flex;flex-wrap:wrap}.who{margin:0;border:0;padding:6px}main{padding:16px}}
+</style>
+<link rel="stylesheet" href="safp.css">
+</head>
+<body>
+<div id="setup" class="hidden" style="padding:32px;max-width:640px;margin:auto">
+  <h1>Falta configurar Supabase</h1>
+  <p>Edita <code>config.js</code> con la URL y la anon key de tu proyecto (Project Settings → API) y vuelve a cargar.</p>
+</div>
+
+<section id="login" class="login hidden">
+  <div class="hero">
+    <div class="brand" aria-label="SAFP"><img src="logo.svg" alt=""><div>SAFP<small>Seguimiento académico, financiero y de práctica</small></div></div>
+    <div>
+      <h2>Todo el seguimiento de tus programas, en un solo lugar</h2>
+      <p>SAFP reúne cartas descriptivas, novedades, seguimiento en aula, práctica y gestión financiera de los programas técnicos laborales.</p>
+      <ul><li>Novedades reportadas y aprobadas en línea</li><li>Seguimiento de aula y casos especiales</li><li>Práctica con bitácora y evaluación</li><li>Indicadores de ejecución, metas y presupuesto</li></ul>
+    </div>
+    <small style="opacity:.8">Acceso restringido a usuarios autorizados.</small>
+  </div>
+  <div class="lbox"><div class="lcard">
+    <h1>Bienvenido</h1><div class="muted">Ingresa con tu cuenta para continuar.</div>
+    <div class="tabs" role="tablist"><button id="tab-in" class="on" type="button">Ingresar</button><button id="tab-up" type="button">Solicitar acceso</button></div>
+    <div id="lmsg" class="msg hidden" role="status"></div>
+    <form id="f-in">
+      <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="current-password" required minlength="6"></label>
+      <button class="btn" type="submit" style="width:100%">Ingresar</button>
+      <p style="text-align:center;margin:14px 0 0"><button class="link" type="button" id="forgot">Olvidé mi contraseña</button></p>
+    </form>
+    <form id="f-up" class="hidden">
+      <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
+      <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+      <label>Contraseña (mínimo 8 caracteres)<input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+      <button class="btn" type="submit" style="width:100%">Solicitar acceso</button>
+      <p class="muted" style="font-size:13px">Tu cuenta quedará sin acceso hasta que el administrador del sistema te asigne un rol (docente, coordinación, práctica o administrativo-financiero). Los estudiantes no necesitan cuenta: reportan novedades desde el formulario.</p>
+    </form>
+  </div></div>
+</section>
+
+<div id="app" class="app hidden">
+  <header class="hdr">
+    <div class="brand"><img src="logo.svg" alt=""><div>SAFP<small>Seguimiento académico, financiero y de práctica</small></div></div>
+    <div class="crumb" aria-label="Ubicación"><span>Inicio</span><span>›</span><b id="crumb"></b></div>
+    <div class="sp"></div>
+    <div class="who"><div><b id="who-n"></b><span id="who-r"></span></div><div class="av" id="who-i" aria-hidden="true"></div></div>
+    <button class="out" id="out" type="button" title="Cerrar sesión" aria-label="Cerrar sesión"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+  </header>
+  <div class="shell"><aside><nav id="nav"></nav></aside>
+  <main><div id="view"></div></main></div>
+</div>
+<div id="gate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="card">
+  <h2 id="gt" style="margin-top:0"></h2><div id="gtx" style="font-size:14px"></div>
+  <label class="ck"><input type="checkbox" id="gok"> He leído y autorizo el tratamiento de mis datos personales en los términos descritos.</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="gyes" type="button" disabled>Aceptar y continuar</button><button class="btn g" id="gno" type="button">No acepto (salir)</button></div>
+</div></div>
+<div id="printarea"></div>
+<div id="toast" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

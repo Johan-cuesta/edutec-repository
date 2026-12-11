@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72" width="330" height="72" role="img" aria-label="SAFP · Seguimiento académico, financiero y de práctica">
+  <defs><linearGradient id="g" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1A62D6"/><stop offset="1" stop-color="#1CB5E8"/></linearGradient>
+  <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g transform="translate(4 4)"><rect width="64" height="64" rx="19" fill="url(#g)"/><rect width="64" height="32" rx="19" fill="url(#h)"/>
+  <path d="M43 21C43 16 38 13 32 13C26 13 21 16 21 22C21 28 26 30 32 32C38 34 43 36 43 42C43 48 38 51 32 51C26 51 21 48 21 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="5" fill="#FFC857"/></g>
+  <text x="84" y="44" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="1" fill="#0A2540">SAFP</text>
+  <text x="85" y="62" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="9.6" font-weight="600" fill="#58687F">Seguimiento académico, financiero y de práctica</text>
+</svg>
